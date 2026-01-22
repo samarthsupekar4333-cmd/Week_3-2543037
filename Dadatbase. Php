@@ -1,0 +1,50 @@
+<?php
+// Database connection details
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "college";   // change as per your database name
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// SQL query to fetch all student records
+$sql = "SELECT * FROM students";
+$result = $conn->query($sql);
+
+// Check if records are found
+if ($result->num_rows > 0) {
+    echo "<h2>Student Records</h2>";
+    echo "<table border='1' cellpadding='10' cellspacing='0'>";
+    echo "<tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Email</th>
+          </tr>";
+
+    // Fetch and display each row
+    while ($row = $result->fetch_assoc()) {
+        echo "<tr>
+                <td>" . $row["id"] . "</td>
+                <td>" . $row["name"] . "</td>
+                <td>" . $row["age"] . "</td>
+                <td>" . $row["course"] . "</td>
+                <td>" . $row["email"] . "</td>
+              </tr>";
+    }
+
+    echo "</table>";
+} else {
+    echo "<h3>No student records found.</h3>";
+}
+
+// Close connection
+$conn->close();
+?>
